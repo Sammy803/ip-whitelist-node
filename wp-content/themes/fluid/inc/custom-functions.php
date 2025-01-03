@@ -114,7 +114,7 @@ function information_form(){
     <div>
         <span>Mobile Number: </span>
         <select name="mobileNo" id="mopbileNo" class="customselect">
-            <option value="">
+            <option value="<?php echo $result[0]['PhoneNumber'] ;?>">
             <?php echo $result[0]['PhoneNumber'] ;?>
             </option>
         </select>
@@ -128,7 +128,7 @@ function information_form(){
     <div>
         <span>Mobile Number: </span>
         <select name="mobileNo" id="mopbileNo" class="customselect">
-            <option value="">
+            <option value="<?php echo $result[0]['PhoneNumber'] ;?>">
             <?php echo $result[0]['PhoneNumber'] ;?>
             </option>
         </select>
@@ -312,7 +312,9 @@ function information_form(){
     <?php
 }
 add_action('woocommerce_before_variations_form','information_form',20);
-add_action('woocommerce_before_add_to_cart_form','information_form',20);
+//add_action('woocommerce_before_add_to_cart_form','information_form',20);
+
+add_action('woocommerce_before_add_to_cart_button','information_form',10);
 /*
 *
 */
