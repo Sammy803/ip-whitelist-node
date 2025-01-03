@@ -1,0 +1,122 @@
+/* Related posts styles - begin
+	====================================================================== */
+
+.edgtf-related-posts-holder {
+    @include edgtfRelativeHolderLayout();
+    padding: 0;
+    box-sizing: border-box;
+	border-bottom: 1px solid $default-border-color;
+
+    .edgtf-related-posts-holder-inner {
+        padding: 82px 0 9px;
+    }
+
+    .edgtf-related-posts-title {
+        margin: 0 0 28px;
+
+        > * {
+            margin: 0;
+        }
+    }
+
+    .edgtf-related-posts-inner {
+        margin: 0 -10px;
+    }
+
+    .edgtf-related-post {
+        position: relative;
+        display: inline-block;
+        float: left;
+        width: 25%;
+        margin: 0 0 20px;
+        padding: 0 10px;
+        box-sizing: border-box;
+    
+        .edgtf-content-has-sidebar & {
+            widtH: 33.33333333333333%;
+        }
+    
+        .touch & {
+            cursor: pointer;
+        }
+    
+        &:hover {
+        
+            .edgtf-related-post-image a:after {
+                opacity: 1;
+            }
+        }
+    
+        .edgtf-related-post-image {
+            @include edgtfRelativeHolderLayout();
+            overflow: hidden;
+        
+            a {
+                position: relative;
+                display: block;
+            
+                &:after {
+                    @include edgtfAbsoluteHolderLayout();
+                    content: '';
+                    opacity: 0;
+                    background-color: rgba($default-heading-color, 0.2);
+                    @include edgtfTransition(opacity 0.3s ease);
+                }
+            }
+        
+            img {
+                display: block;
+            }
+        }
+    
+        .edgtf-post-title {
+            margin: 25px 0 0;
+        }
+    
+        .edgtf-post-info {
+            @include edgtfRelativeHolderLayout();
+            margin: 3px 0 0;
+
+            > div {
+                position: relative;
+                display: inline-block;
+                vertical-align: top;
+                float: left;
+                padding: 0 13px 0 0;
+                color: inherit;
+
+                &:after {
+                    position: absolute;
+                    top: 0;
+                    right: 4px;
+                    content: '/';
+                }
+
+                &:last-child {
+                    padding: 0;
+
+                    &:after {
+                        display: none;
+                    }
+                }
+
+                &.edgtf-post-info-author {
+
+                    .edgtf-post-info-author-text {
+                        margin: 0 3px 0 0;
+                    }
+                }
+
+                a {
+                    color: inherit;
+                    line-height: inherit;
+                    font-size: 12px;
+                    font-weight: inherit;
+                }
+            }
+        }
+    }
+}
+
+/* Related posts styles - end
+	====================================================================== */

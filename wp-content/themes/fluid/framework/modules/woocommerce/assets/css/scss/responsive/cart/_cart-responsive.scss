@@ -1,0 +1,85 @@
+/* ==========================================================================
+   WooCommerce Cart page responsive styles - begin
+   ========================================================================== */
+
+@include laptop-landscape-medium {
+	
+	.edgtf-woocommerce-page {
+		
+		 .cross-sells,
+		 .cart_totals {
+			
+			> h2 {
+				margin: 30px 0 47px;
+			}
+		}
+	}
+}
+
+@include phone-landscape {
+	
+	.edgtf-woocommerce-page {
+		
+		table.cart {
+			
+			tr.cart_item {
+				
+				td {
+					
+					&.product-thumbnail {
+						width: auto;
+						padding-right: 0;
+						
+						a {
+							display: none;
+						}
+					}
+				}
+			}
+			
+			td.actions {
+				
+				.coupon {
+					
+					input[type="text"] {
+						margin: 0 16px 0 0;
+					}
+				}
+				
+				.coupon,
+				> input,
+				> button {
+					float: none;
+					display: block;
+				}
+				
+				> input,
+				 button {
+					margin: 16px 0 0;
+				}
+			}
+		}
+	}
+}
+
+@include phone-portrait {
+	
+	.edgtf-woocommerce-page {
+		
+		table.cart {
+			
+			td.actions {
+				
+				.coupon {
+					
+					input[type="submit"] {
+						margin: 16px 0 0;
+					}
+				}
+			}
+		}
+	}
+}
+/* ==========================================================================
+   WooCommerce Cart page responsive styles - end
+   ========================================================================== */

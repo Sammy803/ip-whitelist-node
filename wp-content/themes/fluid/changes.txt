@@ -1,0 +1,99 @@
+1.9
+- Added WordPress 6.3.1 compatibility
+- Added WooCommerce 8.0.2 compatibility
+- Updated Edge CPT Plugin to 1.4
+- Updated WPBakery Page Builder to 7.0
+- Updated Revolution Slider to 6.6.16
+- Fixed revslider demo import functionality
+- Improved PHP 8 compatibility
+- Improved theme security
+- Improved Google Maps API with callback function
+- Removed Edge Twitter Feed Plugin due to Twitter API changes
+
+1.8
+- Added WordPress 6.0.3 compatibility
+- Added WooCommerce 7.0.0 compatibility
+- Added PHP 8 compatibility
+- Added Enable/Disable Google Fonts option and functionality
+- Updated Edge CPT Plugin to 1.3
+- Updated Edge Instagram Feed plugin to 2.0.1
+- Updated Edge Twitter Feed plugin to 1.0.2
+- Updated WPBakery Page Builder plugin to 6.10.0
+- Updated Revolution Slider plugin to 6.6.5
+- Updated Fluid Child theme to 1.0.2
+- Updated Instagram security keys
+- Updated demo import files
+- Fixed child theme CSS priority
+- Fixed social share
+- Fixed og description rendering for pages
+- Fixed Simple Line icons version
+- Fixed countdown calculation
+- Fixed countdown year span
+- Fixed star rating in single product page
+- Fixed WooCommerce quantity input fields NaN value
+- Fixed cart widgets in WordPress 5.8
+- Fixed creation of the Custom Sidebars in new Widgets layout
+- Fixed 'Bulk Select' functionality with Menus
+- Fixed potential security issue
+- Fixed expanded gallery errors when custom links are missing
+- Improved import for PHP8
+- Improved escaping on video blog single type
+- Improved fluid_edge_get_attachment_id_from_url function
+- Removed the fluid_edge_addslashes function
+- Removed Instagram Business social login
+- Removed Google Plus social share
+- Removed label in menu editor menu items
+
+1.7
+- Added WordPress 5.5 compatibility
+- Added WooCommerce 4.6.1 compatibility
+- Updated Edge Instagram Feed plugin to 2.0
+- Updated Edge CPT Plugin to 1.2.1
+- Updated Edge Twitter Feed plugin to 1.0.1
+- Updated WPBakery Page Builder to 6.4.1
+- Updated Revolution Slider to 6.2.23
+- Removed unused file instagram-redirect.php from Edge Instagram Feed plugin
+- Removed unused file twitter-redirect.php from Edge Twitter Feed plugin
+
+1.6
+- Added WooCommerce 3.7.0 compatibility
+- Updated WPBakery Page Builder to 6.0.5
+- Updated Revolution Slider to 6.1.2
+- Minor improvements
+
+1.5
+- Updated WPBakery Page Builder to 6.0.2
+- Minor improvements
+
+1.4
+- Added WooCommerce 3.6.2 compatibility
+- Updated WPBakery Page Builder to 5.7
+- Updated Revolution Slider to 5.4.8.3
+- Updated Edge CPT Plugin to 1.2
+- Updated Child theme to 1.0.1
+- Improved framework files
+- Improved import functionality
+- Improved theme security
+
+1.3
+- Added WooCommerce 3.4.4 compatibility
+- Added compatibility with PHP 7.2
+- Added Envato Market plugin as required
+- Added recommended plugins (WooCommerce and Contact Form 7)
+- Updated Visual Composer to 5.5.2
+- Updated Revolution Slider to 5.4.8
+- Updated Edge CPT to 1.0.1
+- Fixed issue with https link
+- Fixed portfolio category page
+- Improved menu import functionality
+
+1.2
+- Added WooCommerce 3.1.2 support
+- Updated Visual Composer to 5.2.1
+- Updated Revolution Slider to 5.4.5.2
+- Fixed potential security issue when saving theme options
+
+1.1
+- Added WooCommerce 3.0.7 support
+- Updated Revolution Slider to 5.4.3.1
+- Updated Visual Composer to 5.1.1

@@ -1,0 +1,24 @@
+.edgtf-blog-list-holder {
+    
+    &.edgtf-bl-minimal {
+        
+        .edgtf-post-title {
+            margin: 0 0 6px;
+        }
+        
+        h6.edgtf-post-title {
+            font-weight: 500;
+        }
+	
+	    .edgtf-bli-content {
+		
+		    .edgtf-post-info-date > a {
+			    color: $default-text-color;
+			
+			    &:hover {
+				    color: $default-heading-color;
+			    }
+		    }
+	    }
+    }
+}
