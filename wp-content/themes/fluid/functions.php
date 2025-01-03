@@ -824,3 +824,7 @@ if ( ! function_exists( 'fluid_edge_is_wp_gutenberg_installed' ) ) {
 		return class_exists( 'WP_Block_Type' );
 	}
 }
+/*
+*@Helper
+*/
+require('inc/helper.php');

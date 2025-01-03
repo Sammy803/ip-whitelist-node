@@ -12,13 +12,15 @@
                     <div class="edgtf-title-subtitle-holder-inner">
                         <?php switch ($type){
                             case 'standard': ?>
-                                <?php if(fluid_edge_get_title_text() !== '') { ?>
+                            <h1 style="text-align:center;">Approved Corporate Mobile Devices</h1>
+                                <?php /*if(fluid_edge_get_title_text() !== '') { ?>
                                     <<?php echo esc_attr($title_tag); ?> class="edgtf-page-title entry-title" <?php fluid_edge_inline_style($title_color); ?>><span><?php fluid_edge_title_text(); ?></span></<?php echo esc_attr($title_tag); ?>>
-                                <?php } ?>
+                                <?php } */?>
                                 <?php if($has_subtitle){ ?>
                                     <span class="edgtf-subtitle" <?php fluid_edge_inline_style($subtitle_styles); ?>><span><?php fluid_edge_subtitle_text(); ?></span></span>
                                 <?php } ?>
-                                <?php if($enable_breadcrumbs){ ?>
+                                <?php $enable_breadcrumbs=false;
+                                if($enable_breadcrumbs){ ?>
                                     <div class="edgtf-breadcrumbs-holder"> <?php fluid_edge_custom_breadcrumbs(); ?></div>
                                 <?php } ?>
                             <?php break;

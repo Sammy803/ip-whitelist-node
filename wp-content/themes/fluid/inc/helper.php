@@ -1,0 +1,10 @@
+<?php 
+require("enqueue.php");
+require("custom-functions.php");
+require("eligibility-lookup-functions.php");
+require("api.php");
+require("role-based-myaccount.php");
+require("category-userrole-map.php");
+require("woocommerce.php");
+//require("assign-product.php");
+?>

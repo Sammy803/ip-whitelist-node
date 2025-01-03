@@ -2,7 +2,25 @@
 $edgtf_sidebar_layout  = fluid_edge_sidebar_layout();
 
 get_header();
-fluid_edge_get_title();
+//fluid_edge_get_title();
+?>
+<div class="edgtf-title edgtf-standard-type edgtf-content-left-alignment edgtf-has-background edgtf-has-responsive-background edgtf-title-image-responsive" style="height:200px;" data-height="200">
+            <div class="edgtf-title-image">
+            <img itemprop="image" src="/wp-content/uploads/2024/12/Picture3-1.png" alt="Title Image">
+        </div>
+        <div class="edgtf-title-holder">
+        <div class="edgtf-container clearfix">
+            <div class="edgtf-container-inner">
+                <div class="edgtf-title-subtitle-holder" style="">
+                    <div class="edgtf-title-subtitle-holder-inner">
+                     <h1 style="text-align:center;"><?php echo get_the_title(); ?></h1>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
 get_template_part('slider');
 ?>
 <div class="edgtf-container edgtf-default-page-template">

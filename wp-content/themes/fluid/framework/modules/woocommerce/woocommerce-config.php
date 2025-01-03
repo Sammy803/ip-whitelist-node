@@ -132,7 +132,7 @@ add_action('fluid_edge_action_woo_pl_info_on_image_hover', 'fluid_edge_pl_inner_
 add_action('fluid_edge_action_woo_pl_info_on_image_hover', 'fluid_edge_pl_inner_text_additional_tag_after', 15);
 
 //Add product categories in product info list (info-on-image)
-add_action('fluid_edge_action_woo_pl_info_on_image_hover', 'fluid_edge_woocommerce_shop_loop_categories', 6);
+//add_action('fluid_edge_action_woo_pl_info_on_image_hover', 'fluid_edge_woocommerce_shop_loop_categories', 6);
 
 //Override product title with our own html
 remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
@@ -168,7 +168,7 @@ add_action('fluid_edge_action_woo_pl_info_below_image', 'fluid_edge_pl_text_wrap
 add_action('fluid_edge_action_woo_pl_info_below_image', 'fluid_edge_pl_text_wrapper_additional_tag_after', 30);
 
 //Add product categories in product info list (info-below-image)
-add_action('fluid_edge_action_woo_pl_info_below_image', 'fluid_edge_woocommerce_shop_loop_categories', 23);
+//add_action('fluid_edge_action_woo_pl_info_below_image', 'fluid_edge_woocommerce_shop_loop_categories', 23);
 
 //Override product title with our own html
 remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
