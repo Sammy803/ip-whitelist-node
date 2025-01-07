@@ -145,4 +145,45 @@ function get_manager_employeelist($email){
     return json_encode($result);
 
 }
+
+//pass through url for login start
+function get_pass_through_key_from_email($email){
+
+
+    $result = array();
+
+        $endpoint = 'http://20.40.217.59:8090/ApprRequest.svc/FetchOWMDEMOAPIKey';
+
+        $data_array = [
+            "frontendkey" =>"EHEm2GeiMKsJzV6APSPcQkQxeFV8jO1",
+            "emailid"=>$email
+        ];
+        $data_json = json_encode($data_array);
+
+        try {
+            $ch = curl_init();
+
+            curl_setopt($ch, CURLOPT_URL, $endpoint);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $data_json);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
+            $response = curl_exec($ch);
+            if ($response && !empty($response)) {
+                $result[0] = json_decode($response);
+                
+
+            }
+
+        } catch (Exception $e) {
+            //'Message: ' . $e->getMessage();
+            $result[0] = "";
+            $result[1] = '';
+
+        }
+
+    return json_encode($result);
+
+}
+//pass through url for login end
 ?>
