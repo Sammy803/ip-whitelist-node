@@ -45,7 +45,7 @@ function custom_my_account_endpoint_url($url, $endpoint, $value, $permalink) {
             $url = site_url($route.'customer-logout/');
         }
         if ('view-order' === $endpoint) {
-            $url = site_url($route.'view-order/');
+            $url = site_url($route.'view-order/'.$value);
         }
     return $url;
 }
