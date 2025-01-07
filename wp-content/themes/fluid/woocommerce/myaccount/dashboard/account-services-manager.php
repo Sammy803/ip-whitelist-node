@@ -2,6 +2,36 @@
 	<h2>Account Services</h2>
 	<ul>
 		<?php 
+
+		$current_user = wp_get_current_user();
+		$user_name = $current_user->display_name;
+		// Get the user's first name, last name, and email
+		$first_name = $current_user->first_name;
+		$last_name = $current_user->last_name;
+		 $email = $current_user->user_email;
+
+		$result= get_pass_through_key_from_email($email);
+		$result = json_decode($result,true);
+
+		if (trim($result[0]['BackendApiKey'])!="") {
+
+			$BackendApiKey = trim($result[0]['BackendApiKey']);
+		}
+
+		if (trim($result[0]['FrontendApiKey'])!="") {
+
+			$FrontendApiKey = trim($result[0]['FrontendApiKey']);
+		}
+		
+		$login_result= get_login_direct_url($email,$FrontendApiKey,$BackendApiKey);
+		$login_result = json_decode($result,true);
+
+
+		
+
+
+
+
 		$newDevice = get_field('new_device');
 		$upgrade_existing_device = get_field('upgrade_existing_device');
 		$newDevice = $newDevice?$newDevice:"#";

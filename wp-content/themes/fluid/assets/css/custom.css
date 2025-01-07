@@ -1,0 +1,258 @@
+.accordion_head {
+    padding: 11px;
+    border: 1px solid #dfdfdf;
+    position: relative;
+}
+.accordion_head span {
+    position: absolute;
+    right: 14px;
+    font-size: 26px;
+}
+.accordion_body {
+    background: #f3f1f1;
+    padding: 15px;
+}
+.accordion_container {
+    margin-bottom: 20px;
+}
+.accordion_body input[type=text] {
+    background: #fff !important;
+}
+.customselect {
+    padding: 11px;
+    background: #fff;
+    border: 1px solid #ccc;
+    font-weight: 300;
+    color: #7e7e7e;
+    margin: 0 8px 15px 35px;
+    width : 300px;
+}
+.woocommerce-tabs.wc-tabs-wrapper {
+    display: none;
+}
+.edgtf-container-inner{width:100%;}
+li.woocommerce-MyAccount-navigation-link.woocommerce-MyAccount-navigation-link--downloads {
+    display: none;
+}
+.callToActions {
+    text-align: center;
+    margin-top: 50px;
+}
+.accountServices li {
+  float: left;
+  width: 20%;
+  list-style-type: none;
+  text-align: center;
+	min-height:140px;
+	padding: 14px 0;
+}
+.accountServices h2 {text-align:center;}
+.edgtf-woocommerce-page.woocommerce-account .woocommerce-MyAccount-navigation ul li {
+  padding: 5px 10px!important;
+}
+.is-active {
+  background: #eee;
+  border-bottom: 2px solid #6b74e6;
+}
+.bannerSection {
+		height: 150px;
+    display: flex;
+    align-items: center;
+}
+.bannerSection h1 {
+    width: 100%;
+    text-align: center;
+}
+.welcomeSection {
+	font-size: 20px;
+  padding: 16px 0;
+  color: #6b74e6;
+}
+.welcomeSection span {color:#333;font-weight:500;}
+.accSubInfo {display:flex; justify-content: space-between; margin-bottom:20px;}
+.accSubInfo .inFo {width:45%; border:1px solid #ccc; padding:20px;}
+.accSubInfo .inFo h4 {margin:0; text-align:center; font-weight:500}
+.accSubInfo .inFo li {
+	list-style-type: none;
+  font-size: 16px;
+  color: #000;
+  line-height: 34px;}
+.accSubInfo .inFo li span {font-weight:500;}
+.clearfix {clear:both;}
+.inFoContent img {
+  width:20%;
+  margin:22px 2% 0 0;
+	float:left
+}
+.inFoContent ul{ float:left; width:78%}
+.navContentWrap h2 {font-size:30px;}
+.navContentWrap .woocommerce-MyAccount-navigation{ width: 20%!important; }
+.navContentWrap .woocommerce-MyAccount-content{ width: 80%!important; }
+.chatWithUs {background:#DD9933!important; color:#333!important; margin-left:10px!important;}
+.emailUs {background:#fff!important; border:1px solid #ccc!important; color:#333!important; margin-left:10px!important;}
+
+
+
+@media screen and (max-width: 1200px) {
+			.navContentWrap .woocommerce-MyAccount-navigation{ width:25%!important; }
+.navContentWrap .woocommerce-MyAccount-content{ width: 75%!important; }
+}
+
+@media screen and (max-width:1030px) {
+	.bannerSection h1 {
+	    font-size: 36px!important;
+    }
+	.accSubInfo {
+		display: block;align-content
+	}
+	.accSubInfo .inFo {
+        width: auto;
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom:20px;
+    }
+	.navContentWrap h2 {
+        font-size: 32px;
+    }
+	.navContentWrap .woocommerce-MyAccount-navigation{ width:100%!important; }
+    .navContentWrap .woocommerce-MyAccount-content{ width: 100%!important; }
+}
+
+
+
+@media screen and (max-width: 767px) {
+
+.accountServices li {
+  float: left;
+	width: 50%;
+}
+.accSubInfo {
+  display: block;
+}
+.accSubInfo .inFo {
+width: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+	.accSubInfo .inFo li {
+  list-style-type: none;
+  font-size: 16px;
+  color: #000;
+  line-height: 30px;
+}
+	.inFoContent {
+  display: block;
+		text-align:center;
+}
+	.inFoContent ul {text-align:left; float:none;}
+	.inFoContent img {
+  margin:22px auto 0;
+	float: none;
+}
+
+	.welcomeSection {
+  font-size: 20px;
+}
+	.navContentWrap h2 {font-size:24px;}
+	.accSubInfo .inFo h4 {font-size:20px;}
+	.edgtf-woocommerce-page.woocommerce-account .woocommerce-MyAccount-navigation ul li a {
+  font-size: 14px;
+  font-weight: 400;
+}
+}
+@media screen and (max-width: 480px) {
+		.bannerSection h1 {
+			font-size: 20px!important;
+	}
+	.woocommerce-page .edgtf-content a.added_to_cart, .woocommerce-page .edgtf-content a.button, .woocommerce-page .edgtf-content button[type="submit"], .woocommerce-page .edgtf-content input[type="submit"], div.woocommerce a.added_to_cart, div.woocommerce a.button, div.woocommerce button[type="submit"], div.woocommerce input[type="submit"] {
+    height: 28px;
+    line-height: 24px;
+    padding: 0 5px;
+  }
+	.chatWithUs, .emailUs {margin-left:0!important;}
+}
+.fs_create_ticket{
+    display:none;
+}
+
+.elegible_to_upgrade_lost_device {
+  display:none !important;
+} 
+
+.page-id-9 .wc-block-cart__submit-container a {
+  background: #DD9933;
+  padding: 12px 10px;
+  border-radius: 48px;
+  color: #000;
+}
+/*Added to Cart*/
+a.added_to_cart.wc-forward:hover {
+  border-bottom: 2px solid #000;
+  padding: 0;
+  border-radius: 0;
+}
+a.added_to_cart.wc-forward {
+  background-color: transparent !important;
+  color: #000 !important;
+  padding: 0 !important;
+  margin-left: 20px !important;
+}
+/*Added to Cart*/
+button.wc-block-components-checkout-place-order-button{
+background: #DD9933;
+padding: 12px 10px;
+border-radius: 48px;
+color: #000;
+}
+
+span.wc-block-checkout__shipping-option--free {
+  display: none;
+}
+.wc-block-components-totals-shipping .wc-block-components-totals-item__value {
+  display: none;
+}
+span.wc-block-components-shipping-rates-control__package__description--free {
+  display: none;
+}
+.wc-block-checkout__use-address-for-billing{
+  display: none;
+}
+
+.custom-modal-inner .close-btn {
+  position: absolute;
+  right: 20px;
+  top: 9px;
+  font-family: arial;
+  background: #000;
+  padding: 0 7px;
+  color: #fff;
+cursor: pointer;
+}
+
+/* .new-device-popup.custom-modal-main {
+ opacity: 0;
+} */
+.custom-modal-main.modal-open {
+  position: fixed;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+}
+.custom-modal-inner {
+  background: #fff;
+  padding: 35px;
+  width: 600px;
+  margin: 10% auto;
+  font-size: 16px;
+  position: relative;
+}
+.custom-modal-inner h3 {
+  font-size: 20px;
+  text-align: center;
+  padding: 0 !important;
+  margin: 0;
+}

@@ -60,7 +60,11 @@ $allowed_html = array(
 		get_template_part('woocommerce/myaccount/dashboard/account','services-client-admin');
 	}else if(current_user_can( 'manager' )){
 		get_template_part('woocommerce/myaccount/dashboard/account','services-manager');
-	}else{
+	}else if(current_user_can( 'credit_card_user') || current_user_can( 'product_user') || current_user_can( 'service_user')){
+		get_template_part('woocommerce/myaccount/dashboard/account','services-product-ccard');
+	}
+	
+	else{
 		get_template_part('woocommerce/myaccount/dashboard/account','services');
 	}
 ?>
