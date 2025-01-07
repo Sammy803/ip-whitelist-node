@@ -13,6 +13,8 @@
 		$result= get_pass_through_key_from_email($email);
 		$result = json_decode($result,true);
 
+		//print_r($result);
+
 		if (trim($result[0]['BackendApiKey'])!="") {
 
 			$BackendApiKey = trim($result[0]['BackendApiKey']);
@@ -23,11 +25,15 @@
 			$FrontendApiKey = trim($result[0]['FrontendApiKey']);
 		}
 		
-		$login_result= get_login_direct_url($email,$FrontendApiKey,$BackendApiKey);
-		$login_result = json_decode($result,true);
+		 $login_result= get_login_direct_url($email,$FrontendApiKey,$BackendApiKey);
+		 //echo $login_result;
+
+		 $redirect_url  = stripslashes($login_result);
+		 //echo $redirect_url;
+		 
 
 
-		
+
 
 
 
@@ -120,7 +126,7 @@
 		<li>
 			<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 			<div class="edgtf-iwt-icon">
-			<a itemprop="url" href="" target="_self">
+			<a href=<?php echo $redirect_url;?> >
 			<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 				<i class="edgtf-icon-et-line icon-piechart edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 			</span>
@@ -129,7 +135,7 @@
 			<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 			<div class="edgtf-iwt-content" style="padding-top: 7px">
 			<p class="edgtf-iwt-title" style="margin-top: 17px">
-			<a itemprop="url" href="" target="_self">
+			<a href=<?php echo $redirect_url;?>>
 			<span class="edgtf-iwt-title-text">Wireless Expense Reporting</span>
 			</a>
 			</p>

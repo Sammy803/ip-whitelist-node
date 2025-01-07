@@ -192,7 +192,7 @@ function get_login_direct_url($email,$frontednapikey,$backendapikey){
 
     $result = array();
 
-        $endpoint = 'http://20.40.217.59:8090/ApprRequest.svc/FetchOWMDEMOAPIKey';
+        $endpoint = 'http://ezwim-passthru.ovationwireless.com:8089/Passthrough.svc/GetRedirectURL';
 
         $data_array = [
             "strEmployeeEmailID"=>base64_encode($email),
@@ -212,7 +212,7 @@ function get_login_direct_url($email,$frontednapikey,$backendapikey){
             curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
             $response = curl_exec($ch);
             if ($response && !empty($response)) {
-                $result[0] = json_decode($response);
+                $result = $response;
                 
 
             }
@@ -224,7 +224,7 @@ function get_login_direct_url($email,$frontednapikey,$backendapikey){
 
         }
 
-    return json_encode($result);
+    return $result;
 
 }
 
