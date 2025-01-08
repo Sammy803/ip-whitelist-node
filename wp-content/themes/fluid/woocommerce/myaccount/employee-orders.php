@@ -5,14 +5,29 @@
             $title = "Company-Wide Orders";
         }elseif(current_user_can('manager')){ 
             $title = "Direct Employee Orders";
+
+            $current_user = wp_get_current_user();
+   
+            $uemail = $current_user->user_email;
             
-            $email_ids = array('managerdemo@ovationwireless.com', 'productdemowith@ovationwireless.com');
+
+            $getEmployeeByManager= get_manager_employeelist($uemail);
+            $getEmployeeByManager = json_decode($getEmployeeByManager,true);
+            $email_ids = array();
+            $i=0;
+             foreach($getEmployeeByManager[0]['EmailAddressList'] as $employee_email) { 
+
+                $email_ids[$i]=$employee_email['EmailAddress'];
+                $i++;
+             }
+                
+                //$email_ids = array('managerdemo@ovationwireless.com', 'productdemowith@ovationwireless.com');
         }else{
             wp_redirect('/my-account/orders/');
             exit;
         }
      ?>
-    <h2  style="text-align:center;"><?php echo $title; ?></h2>
+    <h2  style="text-align:center;" id="employeeorders"><?php echo $title; ?></h2>
     <div>
         <table class="woocommerce-orders-table woocommerce-MyAccount-orders shop_table shop_table_responsive my_account_orders account-orders-table">
             <thead>

@@ -42,7 +42,7 @@
 			<li>
 				<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 				<div class="edgtf-iwt-icon">
-				<a itemprop="url" href="<?php echo get_category_link('267'); ?>" target="_self">
+				<a itemprop="url" href="<?php echo $newDevice; ?>" target="_self">
 				<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 				<i class="edgtf-icon-et-line icon-mobile edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 				</span>
@@ -51,7 +51,7 @@
 				<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 				<div class="edgtf-iwt-content" style="padding-top: 7px">
 				<p class="edgtf-iwt-title" style="margin-top: 17px">
-				<a itemprop="url" href="<?php echo get_category_link('267'); ?>" target="_self">
+				<a itemprop="url" href="<?php echo $newDevice; ?>" target="_self">
 				<span class="edgtf-iwt-title-text">New Device / New Service</span>
 				</a>
 				</p>
@@ -63,7 +63,7 @@
 			<li>
 				<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 				<div class="edgtf-iwt-icon">
-				<a itemprop="url" href="<?php echo get_category_link('268'); ?>" target="_self">
+				<a itemprop="url" href="<?php echo $upgrade_existing_device; ?>" target="_self">
 				<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 				<i class="edgtf-icon-et-line icon-phone edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 				</span>
@@ -72,7 +72,7 @@
 				<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 				<div class="edgtf-iwt-content" style="padding-top: 7px">
 				<p class="edgtf-iwt-title" style="margin-top: 17px">
-				<a itemprop="url" href="<?php echo get_category_link('268'); ?>" target="_self">
+				<a itemprop="url" href="<?php echo $upgrade_existing_device; ?>" target="_self">
 				<span class="edgtf-iwt-title-text">Upgrade Existing Device</span>
 				</a>
 				</p>
@@ -243,7 +243,7 @@ if(current_user_can( 'client_admin' ) || current_user_can( 'manager' )){ ?>
 		<li>
 			<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 			<div class="edgtf-iwt-icon">
-			<a itemprop="url" href="" target="_self">
+			<a itemprop="url" href="/my-account/orders#employeeorders" target="_self">
 			<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 			<i class="edgtf-icon-et-line icon-puzzle edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 			</span>
@@ -252,7 +252,7 @@ if(current_user_can( 'client_admin' ) || current_user_can( 'manager' )){ ?>
 			<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 			<div class="edgtf-iwt-content" style="padding-top: 7px">
 			<p class="edgtf-iwt-title" style="margin-top: 17px">
-			<a itemprop="url" href="" target="_self">
+			<a itemprop="url" href="/my-account/orders#employeeorders" target="_self">
 			<span class="edgtf-iwt-title-text">View Employee Mobile Device Orders</span>
 			</a>
 			</p>

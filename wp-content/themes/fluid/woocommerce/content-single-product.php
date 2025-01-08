@@ -41,7 +41,10 @@ if ( post_password_required() ) {
 	return;
 }
 
+
 ?>
+
+
 <div class="accSubInfo">
 		
 		<div class="inFo">
@@ -151,6 +154,30 @@ if ( post_password_required() ) {
 <div style="margin-top: 15px;" id="product-<?php the_ID(); ?>" <?php wc_product_class( '', $product ); ?>>
 
 	<?php
+	$current_user = wp_get_current_user();
+	$current_user_roles = $current_user->roles;
+	$current_user_role = $current_user_roles[0];
+
+	$product_categories = get_the_terms($product_id, 'product_cat');
+	
+	$breadcrumb = "<span><a href='/my-account'>Dashboard</a></span> > ";
+	//print_r($product_categories);
+	if ($product_categories && !is_wp_error($product_categories)) {
+		foreach ($product_categories as $category) {
+			if ($category->parent != 0) {
+				$category_link = get_term_link($category);
+				$user_role = get_term_meta($category->term_id,'user_role',true);
+				if($current_user_role == $user_role){
+						// Check if the link is valid
+						if (!is_wp_error($category_link)) {
+							$breadcrumb = '<span style="font-weight: 400;"><a href="' . esc_url($category_link) . '">' . esc_html($category->name) . '</a> > </span>';
+						}
+				}
+				
+			}
+		}
+	} 
+	echo "<div style='padding-bottom:15px;'>".$breadcrumb."<span>".get_the_title()."</span></div>";
 	/**
 	 * Hook: woocommerce_before_single_product_summary.
 	 *
