@@ -114,5 +114,14 @@ do_action( 'woocommerce_before_account_orders', $has_orders ); ?>
 	<?php wc_print_notice( esc_html__( 'No order has been made yet.', 'woocommerce' ), 'notice' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment ?>
 
 <?php endif; ?>
-
+<?php 
+if(current_user_can('client_admin') || current_user_can('manager')){
+	$template_path = get_stylesheet_directory() . '/woocommerce/myaccount/employee-orders.php'; 
+	if (file_exists($template_path)) {
+		include $template_path; 
+	} else {
+		echo '<p>' . __('Template not found.', 'woocommerce') . '</p>';
+	}
+} 
+?>
 <?php do_action( 'woocommerce_after_account_orders', $has_orders ); ?>

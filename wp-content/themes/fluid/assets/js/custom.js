@@ -164,7 +164,7 @@ jQuery(document).ready(function(){
                 $("input[name='endDate']").val(newDate);
 
                 $("input[name='email']").val(response[0]['mobileNo'][0]['value']['emailAddress']);
-                $("input[name='device_model']").val(response[0]['mobileNo'][0]['value']['deviceModel']);
+                $("input[name='device_modal']").val(response[0]['mobileNo'][0]['value']['devicemodal']);
                 $("input[name='wireless_car']").val(response[0]['mobileNo'][0]['value']['wirelessCarrier']);
 
 
@@ -247,5 +247,27 @@ setTimeout(() => {
     $('.wc-block-checkout__no-payment-methods-notice').closest('fieldset').hide();
     } 
 }, 1000);
+
+$(".new-device-popup").hide();
+$(".upgrade-device-popup").hide();
+
+$(".new-device").click(function() {
+    $(".new-device-popup").show();
+    $(".new-device-popup").addClass('modal-open');
+});
+
+$(".upgrade-device").click(function() {
+    $(".upgrade-device-popup").show();
+    $(".upgrade-device-popup").addClass('modal-open');
+}); 
+$(".close-btn, .bg-overlay").click(function(){
+    $(".new-device-popup").hide();
+    $(".new-device-popup").removeClass('modal-open');
+
+    $(".upgrade-device-popup").hide();
+    $(".upgrade-device-popup").removeClass('modal-open');
+});
+
+
 
 });

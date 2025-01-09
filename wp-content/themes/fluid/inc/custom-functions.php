@@ -1,4 +1,7 @@
 <?php 
+
+
+
 add_filter('use_block_editor_for_post', '__return_false');
 add_filter('use_widgets_block_editor', '__return_false');
 /*
@@ -322,6 +325,14 @@ add_action('body_class','body_class_for_woocommerce');
 function body_class_for_woocommerce($classes){
     $classes[] = 'woocommerce-page';
     return $classes;
+}
+
+add_filter('woocommerce_checkout_fields', 'remove_billing_fields');
+
+function remove_billing_fields($fields) {
+    // Remove all billing fields
+    unset($fields['billing']);
+    return $fields;
 }
 
 

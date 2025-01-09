@@ -23,6 +23,45 @@ return $full_label;
 }
 
 
+add_filter('woocommerce_thankyou_order_received_text', 'custom_order_received_text', 10, 2);
+
+function custom_order_received_text($text, $order) {
+    $new_message = "Thank you for your order! If your order requires manager approval, a copy of this order request will go to the approving manager for review and approval.  A Wireless Care Team representative will provide updates throughout the order process, and you can check the status of this order from your account dashboard page.";
+    return $new_message;
+}
+
+// add_filter('woocommerce_order_get_formatted_billing_address', 'hide_billing_address_from_order_details', 10, 2);
+
+// function hide_billing_address_from_order_details($address, $order) {
+//     // Return an empty string to hide the billing address
+
+    
+//     return '';
+// }
+
+add_filter('woocommerce_order_details_after_customer_details', 'custom_remove_billing_address_section');
+
+function custom_remove_billing_address_section() {
+    echo '<style>.woocommerce-column--billing-address { display: none !important; }</style>';
+}
+
+
+
+
+
+
+
+add_filter('woocommerce_checkout_fields', function($fields) {
+    unset($fields['billing']);
+    return $fields;
+});
+
+add_filter('woocommerce_email_order_meta_fields', function($fields) {
+    unset($fields['billing']);
+    return $fields;
+});
+
+
 
 
 
@@ -172,7 +211,7 @@ function save_custom_addon_field_to_order($item_id, $values) {
 }
 
 // Display custom field value in the order details
-add_action('woocommerce_order_item_meta_end', 'display_custom_addon_field_in_order', 10, 4);
+//add_action('woocommerce_order_item_meta_end', 'display_custom_addon_field_in_order', 10, 4);
 function display_custom_addon_field_in_order($item_id, $item, $order, $plain_text) {
     if ($value = wc_get_order_item_meta($item_id, 'Mobile Number')) {
         echo '<p><strong>' . __('Mobile Number', 'woocommerce') . ':</strong> ' . esc_html($value) . '</p>';
@@ -210,90 +249,16 @@ function display_custom_addon_field_in_order($item_id, $item, $order, $plain_tex
         echo '<p><strong>' . __('User’s email address', 'woocommerce') . ':</strong> ' . esc_html($value) . '</p>';
     }
 }
-
-/*
-
-*/
-function custom_remove_payment_gateway_for_user_role($available_gateways) {
-    // Replace 'customer_role' with the user role you want to target
+add_action('wp_head','wc_custom_style_callback');
+function wc_custom_style_callback(){
     if (is_user_logged_in() && !current_user_can('credit_card_user')) {
-        // Replace 'cod' with the payment gateway ID you want to remove
-        unset($available_gateways['cod']);
+        ?>
+            <style> 
+                fieldset#payment-method {
+                    display: none;
+                }
+            </style>
+        <?php
     }
-
-    return $available_gateways;
 }
-add_filter('woocommerce_available_payment_gateways', 'custom_remove_payment_gateway_for_user_role');
-/*
-*Sub Orders Start
-*/
-/*add_filter( 'woocommerce_my_account_my_orders_query', 'modify_my_order_query', 10, 1 );
-
-function modify_my_order_query( $q ) {
-    $email_ids = ['jeff@ovationwireless.com', 'productdemowith@ovationwireless.com'];
-    $employee_ids = get_users_by_emails($email_ids);
-    $q['customer'] = $employee_ids; 
-    return $q;
-}
-function get_users_by_emails($email_ids) {
-    // Ensure email_ids is an array
-    if (!is_array($email_ids)) {
-        $email_ids = [$email_ids];
-    }
-
-    $users = [];
-    foreach ($email_ids as $email) {
-        $user = get_users([
-            'search'         => $email,
-            'search_columns' => ['user_email'],
-            'number'         => 1, 
-        ]);
-
-        if (!empty($user)) {
-            $users[] = $user[0]->ID;
-        }
-    }
-
-    return $users;
-}
-add_action('template_redirect', 'allow_order_access_for_specific_users',30);
-
-function allow_order_access_for_specific_users() {
-    if (!is_account_page() || !is_user_logged_in()) {
-        return;
-    }
-
-    global $wp;
-    if (!isset($wp->query_vars['view-order'])) {
-        return;
-    }
-
-    $order_id = absint($wp->query_vars['view-order']);
-    //$current_user = wp_get_current_user();
-    // Fetch the order
-    $order = wc_get_order($order_id);
-
-    if (!$order) {
-        return; // If the order doesn't exist, continue with default behavior
-    }
-
-    $order_customer_id = $order->get_customer_id();
-
-    // Define allowed user IDs to view any order
-    $allowed_user_ids = [1, 13]; // Replace with specific user IDs
-
-    // Check if the current user's ID is in the allowed list
-    if (in_array($order_customer_id, $allowed_user_ids)) {
-        return; // Allow access to any order
-    }
-
-    // Redirect to My Account page if not allowed
-    wp_safe_redirect(get_permalink(get_option('woocommerce_myaccount_page_id')));
-    exit;
-}
-*/
-
-/**
- * Sub Orders End
- */
 ?>

@@ -2,6 +2,42 @@
 	<h2>Account Services</h2>
 	<ul>
 		<?php 
+
+		$current_user = wp_get_current_user();
+		$user_name = $current_user->display_name;
+		// Get the user's first name, last name, and email
+		$first_name = $current_user->first_name;
+		$last_name = $current_user->last_name;
+		 $email = $current_user->user_email;
+
+		$result= get_pass_through_key_from_email($email);
+		$result = json_decode($result,true);
+
+		//print_r($result);
+
+		if (trim($result[0]['BackendApiKey'])!="") {
+
+			$BackendApiKey = trim($result[0]['BackendApiKey']);
+		}
+
+		if (trim($result[0]['FrontendApiKey'])!="") {
+
+			$FrontendApiKey = trim($result[0]['FrontendApiKey']);
+		}
+		
+		 $login_result= get_login_direct_url($email,$FrontendApiKey,$BackendApiKey);
+		 //echo $login_result;
+
+		 $redirect_url  = stripslashes($login_result);
+		 //echo $redirect_url;
+		 
+
+
+
+
+
+
+
 		$newDevice = get_field('new_device');
 		$upgrade_existing_device = get_field('upgrade_existing_device');
 		$newDevice = $newDevice?$newDevice:"#";
@@ -90,7 +126,7 @@
 		<li>
 			<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 			<div class="edgtf-iwt-icon">
-			<a itemprop="url" href="" target="_self">
+			<a href=<?php echo $redirect_url;?> >
 			<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 				<i class="edgtf-icon-et-line icon-piechart edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 			</span>
@@ -99,7 +135,7 @@
 			<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 			<div class="edgtf-iwt-content" style="padding-top: 7px">
 			<p class="edgtf-iwt-title" style="margin-top: 17px">
-			<a itemprop="url" href="" target="_self">
+			<a href=<?php echo $redirect_url;?>>
 			<span class="edgtf-iwt-title-text">Wireless Expense Reporting</span>
 			</a>
 			</p>
@@ -212,7 +248,7 @@ if(current_user_can( 'client_admin' ) || current_user_can( 'manager' )){ ?>
 		<li>
 			<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
 			<div class="edgtf-iwt-icon">
-			<a itemprop="url" href="" target="_self">
+			<a itemprop="url" href="/my-account/orders#employeeorders" target="_self">
 			<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 			<i class="edgtf-icon-et-line icon-puzzle edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 			</span>
@@ -221,7 +257,7 @@ if(current_user_can( 'client_admin' ) || current_user_can( 'manager' )){ ?>
 			<div class="edgtf-iwt-line" style="background-color: #666666"></div>
 			<div class="edgtf-iwt-content" style="padding-top: 7px">
 			<p class="edgtf-iwt-title" style="margin-top: 17px">
-			<a itemprop="url" href="" target="_self">
+			<a itemprop="url" href="/my-account/orders#employeeorders" target="_self">
 			<span class="edgtf-iwt-title-text">View Employee Mobile Device Orders</span>
 			</a>
 			</p>
