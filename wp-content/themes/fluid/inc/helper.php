@@ -6,6 +6,9 @@ require("api.php");
 require("role-based-myaccount.php");
 require("category-userrole-map.php");
 require("woocommerce.php");
+require("service-api.php");
+new service_urls();
+
 //require("assign-product.php");
 // Register the custom endpoint.
 add_action('init', function () {
@@ -40,6 +43,29 @@ add_action('woocommerce_account_employee-view-order_endpoint', function ($order_
         echo '<p>' . __('Template not found.', 'woocommerce') . '</p>';
     }
 });
+/*
+* @Remove billing details
+*/
+add_filter('woocommerce_email_recipient_new_order', 'custom_new_order_email_recipient', 10, 2);
 
+function custom_new_order_email_recipient($recipient, $order) {
+    // Replace the recipient email with your custom email
+    $recipient .= ', basudev@karmicksolutions.com';
+    
+    // Optionally, add multiple recipients (comma-separated)
+    // $recipient .= ', anotheremail@example.com';
+    
+    return $recipient;
+}
+add_filter('woocommerce_email_recipient_customer_processing_order', 'custom_customer_processing_order_email_recipient', 10, 2);
 
+function custom_customer_processing_order_email_recipient($recipient, $order) {
+    // Replace the recipient email with your custom email
+    $recipient .= ', basudev@karmicksolutions.com';
+    
+    // Optionally, add multiple recipients (comma-separated)
+    // $recipient .= ', anotheremail@example.com';
+    
+    return $recipient;
+}
 ?>

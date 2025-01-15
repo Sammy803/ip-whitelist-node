@@ -41,9 +41,9 @@ function eligibility_lookup_callback($email, $empid,$empMob){
     $endpoint = 'http://20.40.217.59:8090/ApprRequest.svc/OWMDEMOGetEligibilityDetails';
 
     $data_array = [
-        "EmailAddress" =>$email,
-        "EmployeeId" =>$empid,
-        "PhoneNumber"=>$empMob
+        "EmailAddress" =>$email
+        //"EmployeeId" =>$empid,
+        //"PhoneNumber"=>$empMob
     ];
     $data_json = json_encode($data_array);
 
@@ -147,12 +147,27 @@ function get_manager_employeelist($email){
 }
 
 //pass through url for login start
+
+
+function generate_string($input, $strength = 16) 
+    {
+        $input_length = strlen($input);
+        $random_string = '';
+        for($i = 0; $i < $strength; $i++) {
+            $random_character = $input[mt_rand(0, $input_length - 1)];
+            $random_string .= $random_character;
+        }
+        return $random_string;
+    }
 function get_pass_through_key_from_email($email){
 
 
     $result = array();
 
         $endpoint = 'http://20.40.217.59:8090/ApprRequest.svc/FetchOWMDEMOAPIKey';
+
+        $permitted_chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $old_hash_key = generate_string($permitted_chars, 30);
 
         $data_array = [
             "frontendkey" =>"EHEm2GeiMKsJzV6APSPcQkQxeFV8jO1",

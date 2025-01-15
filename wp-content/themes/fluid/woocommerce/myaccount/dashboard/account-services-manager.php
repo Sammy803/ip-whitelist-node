@@ -1,3 +1,6 @@
+
+
+
 <div class="accountServices">
 	<h2>Account Services</h2>
 	<ul>
@@ -125,17 +128,17 @@
 		</li>
 		<li>
 			<div class="edgtf-iwt clearfix edgtf-iwt-icon-top edgtf-iwt-icon-medium edgtf-iwt-center edgtf-iwt-underline">
-			<div class="edgtf-iwt-icon">
-			<a href=<?php echo $redirect_url;?> >
+			<div class="edgtf-iwt-icon reporting" >
+			<a href="#" >
 			<span class="edgtf-icon-shortcode edgtf-normal" data-color="#DD9933">
 				<i class="edgtf-icon-et-line icon-piechart edgtf-icon-element" style="color: #DD9933;font-size:35px"></i>
 			</span>
 			</a>
 			</div>
 			<div class="edgtf-iwt-line" style="background-color: #666666"></div>
-			<div class="edgtf-iwt-content" style="padding-top: 7px">
+			<div class="edgtf-iwt-content reporting" style="padding-top: 7px">
 			<p class="edgtf-iwt-title" style="margin-top: 17px">
-			<a href=<?php echo $redirect_url;?>>
+			<a href="#">
 			<span class="edgtf-iwt-title-text">Wireless Expense Reporting</span>
 			</a>
 			</p>
@@ -371,3 +374,4 @@ if(current_user_can( 'client_admin' ) || current_user_can( 'manager' )){ ?>
 	</ul>		
 </div>
 <?php } ?>
+

@@ -44,6 +44,12 @@ if ( post_password_required() ) {
 
 ?>
 
+<style>
+	.accSubInfo {
+    margin-top: 10px;
+}
+</style>
+
 
 <div class="accSubInfo">
 		
@@ -114,6 +120,19 @@ if ( post_password_required() ) {
 					</ul>
 				<?php } ?>
 
+				<?php if($product->get_sku() == "transfer-corporate-to-personal" && $eligibleToUpgrade == "Yes") { ?>
+					<img src="https://owmservicesdemo.wirelesshelp.com//wp-content/uploads/2024/12/Picture1-1-1.png" />
+					<ul>
+						<li><span>Mobile No:</span> <?php echo $result[0]['PhoneNumber'] ;?></li>
+						<li><span>Device Model:</span> <?php echo $result[0]['Device'] ;?></li>
+						<li><span>Wireless Carrier:</span> <?php echo $result[0]['Operator'] ;?></li>
+						<li><span>Contract End Date:</span>  <?php echo date('d-m-Y', strtotime($result[0]['ContractExpirationDate']));  ;?></li>
+
+						
+						<li><span>Eligible to Upgrade:</span><?php echo $eligibleToUpgrade ; ?></li>
+					</ul>
+				<?php } ?>
+
 				<?php if($eligibleToUpgrade == "Yes" && strpos($product->get_sku(),"manager")) { ?>
 					<img src="https://owmservicesdemo.wirelesshelp.com//wp-content/uploads/2024/12/Picture1-1-1.png" />
 					<ul>
@@ -157,7 +176,7 @@ if ( post_password_required() ) {
 	$current_user = wp_get_current_user();
 	$current_user_roles = $current_user->roles;
 	$current_user_role = $current_user_roles[0];
-
+	$upgrade_existing_device = get_field('upgrade_existing_device');
 	$product_categories = get_the_terms($product_id, 'product_cat');
 	
 	$breadcrumb = "<span><a href='/my-account'>Dashboard</a></span> > ";

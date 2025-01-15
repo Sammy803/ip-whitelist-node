@@ -1,6 +1,4 @@
 <?php
-
-
 add_filter('woocommerce_cart_needs_payment', 'enable_payment_for_zero_price', 10, 2);
 
 function enable_payment_for_zero_price($needs_payment, $cart) {
@@ -13,36 +11,60 @@ function enable_payment_for_zero_price($needs_payment, $cart) {
     return $needs_payment;
 }
 
-// removes (free) from free shipping methods
- 
-add_filter( 'woocommerce_cart_shipping_method_full_label', 'remove_free_label', 11, 2 );
- 
-function remove_free_label($full_label, $method) {
-$full_label = str_replace("Free","",$full_label);
-return $full_label;
-}
 
 
 add_filter('woocommerce_thankyou_order_received_text', 'custom_order_received_text', 10, 2);
 
 function custom_order_received_text($text, $order) {
+
+    echo '<style>.woocommerce-order-overview__payment-method { display: none !important; }</style>';
     $new_message = "Thank you for your order! If your order requires manager approval, a copy of this order request will go to the approving manager for review and approval.  A Wireless Care Team representative will provide updates throughout the order process, and you can check the status of this order from your account dashboard page.";
+
+    
     return $new_message;
 }
 
-// add_filter('woocommerce_order_get_formatted_billing_address', 'hide_billing_address_from_order_details', 10, 2);
+// Remove payment method from WooCommerce thank you page order details
+add_filter('woocommerce_get_order_item_totals', 'remove_payment_method_thankyou_order_details', 10, 3);
 
-// function hide_billing_address_from_order_details($address, $order) {
-//     // Return an empty string to hide the billing address
+function remove_payment_method_thankyou_order_details($total_rows, $order, $tax_display) {
+    if(!current_user_can('credit_card_user') && !is_wc_endpoint_url('order-received') && !is_wc_endpoint_url('view-order'))	  {
+        unset($total_rows['payment_method']);
+    }
+	
+    if (is_wc_endpoint_url('order-received') && isset($total_rows['payment_method'])) {
+		if(!current_user_can('credit_card_user')){
+			 unset($total_rows['payment_method']);
+		}
+    }
+    if (is_wc_endpoint_url('view-order') && isset($total_rows['payment_method'])) {
+		if(!current_user_can('credit_card_user')){
+        	unset($total_rows['payment_method']); // Remove payment method row
+		}
+    }
+	
+    return $total_rows;
+}
 
-    
-//     return '';
-// }
+
+// Remove the billing address section from WooCommerce My Account page
+add_filter('woocommerce_my_account_get_addresses', 'remove_billing_address_my_account_content', 10, 2);
+
+function remove_billing_address_my_account_content($addresses, $customer_id) {
+ 	if(!current_user_can('credit_card_user')){
+		echo '<style>.woocommerce-column--billing-address { display: none !important; }</style>';
+		unset($addresses['billing']); // Remove billing address
+		return $addresses;
+ 	}
+}
+
 
 add_filter('woocommerce_order_details_after_customer_details', 'custom_remove_billing_address_section');
 
 function custom_remove_billing_address_section() {
-    echo '<style>.woocommerce-column--billing-address { display: none !important; }</style>';
+	if(!current_user_can('credit_card_user')){
+    	echo '<style>.woocommerce-column--billing-address { display: none !important; }</style>';
+	}
 }
 
 
@@ -50,16 +72,21 @@ function custom_remove_billing_address_section() {
 
 
 
-
-add_filter('woocommerce_checkout_fields', function($fields) {
-    unset($fields['billing']);
+add_filter( 'woocommerce_checkout_fields', 'conditional_remove_billing_address_fields' );
+function conditional_remove_billing_address_fields( $fields ) {
+    if ( !current_user_can('credit_card_user') ) {
+        unset( $fields['billing'] );
+    }
     return $fields;
-});
+}
+
 
 add_filter('woocommerce_email_order_meta_fields', function($fields) {
-    unset($fields['billing']);
+	if(!current_user_can('credit_card_user')){
+    	unset($fields['billing']);
+	}
     return $fields;
-});
+},10);
 
 
 
@@ -261,4 +288,33 @@ function wc_custom_style_callback(){
         <?php
     }
 }
+add_action( 'init', 'update_user_email_programmatically' );
+
+function update_user_email_programmatically() {
+    // Define the old and new email addresses
+    $old_email = 'productdemowith2@ovationwireless.com';
+    $new_email = 'productdemowith2@ovationwireless.com';
+
+    // Get the user by the old email address
+    $user = get_user_by( 'email', $old_email );
+
+    // Check if the user exists
+    if ( $user ) {
+        // Update the email address
+        $user_id = wp_update_user( [
+            'ID' => $user->ID,
+            'user_login' => 'productdemowith2',
+        ] );
+
+        // Check for errors
+        if ( is_wp_error( $user_id ) ) {
+            error_log( 'Failed to update user email: ' . $user_id->get_error_message() );
+        } else {
+            error_log( 'User email updated successfully.' );
+        }
+    } else {
+        error_log( 'No user found with the specified email.' );
+    }
+}
+
 ?>

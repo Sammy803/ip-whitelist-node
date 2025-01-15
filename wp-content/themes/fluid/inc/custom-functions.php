@@ -11,7 +11,10 @@ add_filter('wp_nav_menu_items', 'add_login_logout_link', 10, 2);
 function add_login_logout_link($items, $args) {
     if ($args->theme_location == 'main-navigation'  || $args->theme_location == 'mobile-navigation') { 
         if (is_user_logged_in()) {
-            $logout_url = wp_logout_url(home_url());
+            //$logout_url = wp_logout_url(home_url());
+
+            $my_account_url = wc_get_page_permalink('myaccount');
+            $logout_url = wp_logout_url($my_account_url);
            
             $items .= '<li class="menu-item"><a href="' . esc_url($logout_url) . '"><span class="item_outer"><span class="item_text">Logout</span></span></a></li>';
         } else {
@@ -41,6 +44,7 @@ function custom_fluid_edge_woocommerce_columns_class($classes) {
     if(function_exists('is_product_category') && is_product_category()) {
         $classes[] = 'edgtf-woocommerce-columns-4';
     }
+    $classes[] = is_user_logged_in() ? 'role_'.wp_get_current_user()->roles[0] : "userLogout";
     return $classes;
 }
 add_filter('body_class', 'custom_fluid_edge_woocommerce_columns_class');
@@ -109,9 +113,10 @@ function information_form(){
 
 
     <?php 
-    if (stripos($product->get_sku(), "new") !== false) 
+    //if (stripos($product->get_sku(), "new") !== false ||  $result[0]['PhoneNumber'] != "")
+    if ( $result[0]['PhoneNumber'] != "")  
     {
-        if ($result[0]['PhoneNumber'] != ""){
+       
 
     ?>
     <div>
@@ -124,9 +129,9 @@ function information_form(){
     </div>
 
     <?php  
-    }  
-
-    } else { ?>
+    } ?>
+    
+    <?php /*else { ?>
 
     <div>
         <span>Mobile Number: </span>
@@ -139,7 +144,7 @@ function information_form(){
     <?php 
     }
 
-    ?>
+    */ ?>
 
     
 
@@ -194,23 +199,25 @@ function information_form(){
     */
     ?>
     <?php 
-    if (stripos($product->get_sku(), "new") !== false) 
+    if ($result[0]['PhoneNumber'] != "") 
     {
-        if ($result[0]['PhoneNumber'] != ""){
+        
 
     ?>
     <span>Wireless Carrier: </span><input type="text" name="wirelessCarrier" value="<?php echo $result[0]['Operator'] ;?>"/>
 
     <?php  
-    }  
+     
 
-    } else { ?>
+    }?>
+    
+    <?php /* else { ?>
 
     <span>Wireless Carrier: </span><input type="text" name="wirelessCarrier" value="<?php echo $result[0]['Operator'] ;?>"/>
     <?php 
     }
 
-    ?>
+    */ ?>
 
 
     <?php if ($result[0]['PhoneNumber'] == "" && $product->get_sku() =='caadmin-product-oobo-existing') { ?>
@@ -302,13 +309,13 @@ function information_form(){
     <div class="accordion_container">
         <div class="accordion_head">Additional Owner Information<span class="plusminus">+</span></div>
         <div class="accordion_body" style="display: none;">
-            <span>First Name: </span><input type="text" name="fname" value="<?php echo $result[0]['FirstName'] ;?>"/>
-            <span>Last Name:</span><input type="text" name="lname" value= "<?php echo  $result[0]['LastName'] ;?>"/>
-            <span>Employee ID:</span><input type="text" name="employeeID" value= "<?php echo  $result[0]['EmployeeId'] ;?>"/>
-            <span>Manager First Name:</span><input type="text" name="managerFname" value= "<?php echo  $result[0]['ManagerFirstName'] ;?>" />
-            <span>Manager Last Name:</span><input type="text" name="managerLname" value= "<?php echo  $result[0]['ManagerLastName'] ;?>"/>
-            <span>Manager Email:</span><input type="email" name="managerEmail" value= "<?php echo  $result[0]['ManagerEmailId'] ;?>"/>
-            <span>Cost Center:</span><input type="email" name="costCenter" value= "<?php echo  $result[0]['CostCenter'] ;?>"/>
+            <span>First Name: </span><input type="text" name="fname" readonly value="<?php echo $result[0]['FirstName'] ;?>"/>
+            <span>Last Name:</span><input type="text" name="lname" readonly value= "<?php echo  $result[0]['LastName'] ;?>"/>
+            <span>Employee ID:</span><input type="text" name="employeeID" readonly value= "<?php echo  $result[0]['EmployeeId'] ;?>"/>
+            <span>Manager First Name:</span><input type="text" name="managerFname" readonly value= "<?php echo  $result[0]['ManagerFirstName'] ;?>" />
+            <span>Manager Last Name:</span><input type="text" name="managerLname" readonly value= "<?php echo  $result[0]['ManagerLastName'] ;?>"/>
+            <span>Manager Email:</span><input type="email" name="managerEmail" readonly value= "<?php echo  $result[0]['ManagerEmailId'] ;?>"/>
+            <span>Cost Center:</span><input type="email" name="costCenter" readonly value= "<?php echo  $result[0]['CostCenter'] ;?>"/>
         </div>
     </div>
 </div>
@@ -327,15 +334,13 @@ function body_class_for_woocommerce($classes){
     return $classes;
 }
 
-add_filter('woocommerce_checkout_fields', 'remove_billing_fields');
+// add_filter('woocommerce_checkout_fields', 'remove_billing_fields');
 
-function remove_billing_fields($fields) {
-    // Remove all billing fields
-    unset($fields['billing']);
-    return $fields;
-}
-
-
+// function remove_billing_fields($fields) {
+//     // Remove all billing fields
+//     unset($fields['billing']);
+//     return $fields;
+// }
 
 
 ?>

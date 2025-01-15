@@ -158,13 +158,22 @@ jQuery(document).ready(function(){
 
                 $("input[name='mobilno']").val(response[0]['mobileNo'][0]['key']);
 
-                var dateAr = response[0]['mobileNo'][0]['value']['contractExpiration'].split('/');
-                var newDate = dateAr[0] + '-' + dateAr[1] + '-' + dateAr[2];
+                var dateAr = response[0]['mobileNo'][0]['value']['contractExpiration'];
+                //var newDate = dateAr[0] + '-' + dateAr[1] + '-' + dateAr[2];
+               
+                if(dateAr!=""){
+                
+                var Expiredate = new Date(dateAr);
 
-                $("input[name='endDate']").val(newDate);
+                var formattedDate = Expiredate.getDate().toString().padStart(2, '0') + "-" + 
+                                    (Expiredate.getMonth() + 1).toString().padStart(2, '0') + "-" + 
+                                    Expiredate.getFullYear();
+
+                $("input[name='endDate']").val(formattedDate);
+                }
 
                 $("input[name='email']").val(response[0]['mobileNo'][0]['value']['emailAddress']);
-                $("input[name='device_modal']").val(response[0]['mobileNo'][0]['value']['devicemodal']);
+                $("input[name='device_model']").val(response[0]['mobileNo'][0]['value']['deviceModel']);
                 $("input[name='wireless_car']").val(response[0]['mobileNo'][0]['value']['wirelessCarrier']);
 
 
@@ -271,3 +280,78 @@ $(".close-btn, .bg-overlay").click(function(){
 
 
 });
+
+jQuery(document).ready(function(){
+
+    
+ 
+     var loader =  jQuery(".edgtf-smooth-transition-loader");
+     jQuery('div.reporting  a').attr("href", "javascript:void(0)");
+     jQuery('div.reporting  a').attr("target", "");
+ 
+     
+     
+ 
+     jQuery('div.reporting a').click(function(){
+         //loader.show();
+         jQuery.ajax({
+             type: "post",
+             url: ajaxurl,
+             data:{
+                 action: 'create_secure_channel'
+             },
+             success: function(response){
+                 var result = jQuery.parseJSON(response);
+                 if(result.BackendApiKey.length > 0 && result.FrontendApiKey.length > 0)
+                 {
+                     // console.log(result.BackendApiKey);
+                     // console.log(result.FrontendApiKey);
+                     // console.log(result.old_hash_key);
+                     // console.log(result.session_id);
+                     // console.log(result.oldhashcreated);
+                     var ezwimWindow = window.open('', '_blank');
+                     jQuery.ajax({
+                         type: "post",
+                         url: ajaxurl,
+                         data:{
+                             action: 'get_reporting_pass_through_url'
+                         },
+                         //async: false,
+                         success: function(response){
+                             var result = jQuery.parseJSON(response);
+                             console.log(result);
+                             if(result[0] && result[0] != ''){
+                                 //let newTab = window.open();
+                                 //newTab.location.href = result[0];
+                                 //window . open(result[0], '_blank');
+                                 //window.location.href = result[0];
+                                 ezwimWindow.location.href = result[0];
+                                 // var win = window.open(result[0], '_blank');
+                                 
+                             }
+                             loader.hide();
+             
+                         },
+                         error: function(err){
+                             console.log(err);
+                             loader.hide();
+             
+                         }
+                     });
+ 
+ 
+                 }
+                 //loader.hide();
+ 
+ 
+             },
+             error: function(err){
+                 console.log(err);
+                 loader.hide();
+ 
+             }
+         });
+     });
+ 
+ 
+ });

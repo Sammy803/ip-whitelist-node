@@ -87,8 +87,8 @@ function eligibility_lookup()
 
 <form>
 <div class="topfield">
-    <div class="innerdiv">Employee ID:
-                <?php if(current_user_can( 'manager' )){ ?>
+    <div class="innerdiv">
+                <?php /* if(current_user_can( 'manager' )){ ?>
                         <?php //echo "<pre>".print_r($getEmployeeByManager->EmailAddressList);?>
                         
                             
@@ -107,7 +107,7 @@ function eligibility_lookup()
 
                     <input type="text" name="empid" id="empid" value="" />
 
-                <?php } ?>
+                <?php } */ ?>
 
 
 
@@ -135,8 +135,8 @@ function eligibility_lookup()
 
     <?php } ?>
     </div>
-    <div class="innerdiv">Employee Mobile Number:
-            <?php if(current_user_can( 'manager' )){ ?>
+    <div class="innerdiv">
+            <?php /* if(current_user_can( 'manager' )){ ?>
                         <?php //echo "<pre>".print_r($getEmployeeByManager->EmailAddressList);?>
                         
                             
@@ -155,7 +155,7 @@ function eligibility_lookup()
 
                     <input type="text"  name="empMob" id="empMob" value="" />
 
-            <?php } ?>
+            <?php } */ ?>
 
     </div>
 </div>
