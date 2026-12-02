@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "sequelize-cli": "^6.6.5"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.3.4",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
